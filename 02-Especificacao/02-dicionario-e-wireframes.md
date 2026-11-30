@@ -4,14 +4,14 @@
 
 ### US-01 — Controle de Capacidade, Vigência e Anti-Overbooking em Pacotes de Viagens
 - **Dado** que um `Pacote_de_Viagem__c` possui limite de pessoas definido e reservas vinculadas, **quando** uma reserva é criada ou alterada, **então** o sistema deve atualizar o total de pessoas reservadas e as vagas disponíveis.
-- **Dado** que o pacote não possui vagas disponíveis suficientes para a quantidade informada na reserva ou está fora da vigência/prazo aplicável, **quando** o usuário tentar salvar, **então** o sistema deve bloquear o salvamento para evitar *overbooking* ou inconsistência de prazo.
+- **Dado** que o pacote não possui vagas disponíveis suficientes para a quantidade informada na reserva ou está fora da vigência/prazo aplicável (como em pacotes sazonais), **quando** o usuário tentar salvar, **então** o sistema deve bloquear o salvamento para evitar *overbooking* ou inconsistência de prazo.
 - **Dado** que o pacote possui *Record Type* (*Pacote Sazonal* ou *Pacote Perene*), **quando** o registro for visualizado, **então** as informações devem refletir o tipo de pacote correspondente.
 
 ### US-02 — Cadastro Único de Clientes sem Duplicidade
-- **Dado** que um cliente inicia atendimento (inclusive por jornada guiada de atendimento), **quando** o atendente busca ou cadastra pelo CPF, **então** o sistema deve localizar o registro existente ou impedir cadastro duplicado com o mesmo CPF.
+- **Dado** que um cliente inicia atendimento (inclusive por fluxo guiado de atendimento), **quando** o atendente busca ou cadastra pelo CPF, **então** o sistema deve localizar o registro existente ou impedir cadastro duplicado com o mesmo CPF.
 
 ### US-03 — Registro Estruturado da Reserva e Consolidação Financeira
-- **Dado** que um cliente fecha um pacote, **quando** a `Reserva__c` for criada, **então** ela deve exigir os vínculos *Master-Detail* de `Cliente__c` (`Account`) e `Pacote_de_Viagem__c`, permitindo `Atividade_Turistica__c` (`Lookup`), quantidade de pessoas, nível de luxo (*Standard*, *Plus*, *Advanced*), descontos, status, forma de pagamento e serviços adicionais.
+- **Dado** que um cliente fecha um pacote, **quando** a `Reserva__c` for criada, **então** ela deve exigir os vínculos *Master-Detail* de `Cliente__c` (`Account`) e `Pacote_de_Viagem__c`, permitindo `Atividade_Turistica__c` (`Lookup` / *Itens das Reservas*), quantidade de pessoas, descontos, status, forma de pagamento e serviços adicionais (com o nível de luxo *Standard*, *Plus* ou *Advanced* definido no pacote).
 - **Dado** que os valores da reserva e pagamentos são informados, **quando** o registro for consolidado, **então** o sistema deve refletir os totais financeiros e atualizar `Pagamento Concluído` quando quitado (envio automático de recibo em PDF tratado como `CR-001` no Backlog).
 
 ### US-04 — Alertas Automatizados de Proximidade de Viagem
@@ -23,7 +23,7 @@
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **REQ-01** | Cálculo de vagas, prazos/vigência e bloqueio de *overbooking* (`US-01`) | Discovery / Diretor e Operação | `TC-02`, `TC-03` | Especificado | — |
 | **REQ-02** | Base única de clientes e prevenção de duplicidade (`US-02`) | Discovery / Atendentes | `TC-01` | Especificado | — |
-| **REQ-03** | Reserva com *Master-Detail*, precificação/quitação e campos operacionais (`US-03`) | Discovery / Operação | `TC-02` | Especificado | — |
+| **REQ-03** | Reserva com *Master-Detail*, consolidação financeira/quitação e campos operacionais (`US-03`) | Discovery / Operação | `TC-02`, `TC-05` | Especificado | — |
 | **REQ-04** | Fluxos agendados de 15, 7 e 1 dia (`US-04`) | Discovery / Relacionamento | `TC-04` | Especificado | — |
 
 ## Dicionário de Dados (Conforme Schema da Org)
@@ -51,7 +51,7 @@
 ## Wireframes / Mapeamento Funcional de Telas
 *(Estrutura de campos, seções e ações por tela para alinhamento funcional e validação da solução na Org)*
 
-- **Jornada Guiada de Atendimento (Screen Flow):** Interface em tela única contendo busca/cadastro rápido de cliente (`Account`), seleção de `Destino__c` e `Pacote_de_Viagem__c`, definição da `Quantidade de pessoas`, nível de luxo e adição de `Atividade_Turistica__c`, com botões de navegação (*Avançar*, *Voltar* e *Concluir*).
+- **Jornada Guiada de Atendimento (Screen Flow):** Fluxo guiado em tela contendo busca/cadastro rápido de cliente (`Account`), seleção de `Destino__c` e `Pacote_de_Viagem__c`, definição da `Quantidade de pessoas` e adição de `Atividade_Turistica__c`, com botões de navegação (*Avançar*, *Voltar* e *Concluir*).
 - **Criar Cliente (`Account`):** Modal padronizado com seções *Informações sobre a conta* (com destaque para `CPF` obrigatório e dados pessoais), *Informações de endereço*, *Informações do sistema* e *Informações de descrição*, com botões *Cancelar*, *Salvar e criar* e *Salvar*.
 - **Destinos (`Destino__c`):** Registro contendo seções *Informações do Destino* (`Nome do Destino`, `País`, `Continente`), lista relacionada de `Pacotes de Viagem` associados e *Informações do sistema*.
 - **Pacote de Viagem (`Pacote_de_Viagem__c`):** Layout segregado por *Record Type* (*Pacote Sazonal* vs. *Pacote Perene*), com abas *Relacionado* e *Detalhes*, seção *Informações* (com dados técnicos à esquerda, `Imagem do Pacote` e campos de capacidade/precificação: `Limite de Pessoas`, `Total de Pessoas Reservadas`, `Vagas Disponíveis`, `Preço Base` e `Preço Total`), lista relacionada de `Atividades Turísticas` e *Informações do sistema*.
