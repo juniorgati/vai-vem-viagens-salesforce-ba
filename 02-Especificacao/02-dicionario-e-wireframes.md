@@ -48,7 +48,8 @@
 ### 5. Atividades Turísticas (`Atividade_Turistica__c`)
 - **Campos principais:** `Name` (`Text(80)`), `Nome_da_Atividade__c` (`Text Area(255)`), `Duracao_Estimada__c` (`Number(18, 0)`), `Pacote_de_Viagem__c` (`Lookup(Pacote de Viagem)`), `Pais_de_Destino__c` (`Formula (Text)`) e `Custo_Adicional__c` (`Currency(16, 2)`).
 
-## Wireframes (Alta Fidelidade Conforme Telas da Org)
+## Wireframes / Mapeamento Funcional de Telas
+*(Estrutura de campos, seções e ações por tela para alinhamento funcional e validação da solução na Org)*
 - **Criar Cliente (`Account`):** Modal com seções *Informações sobre a conta*, *Informações de endereço*, *Informações do sistema* e *Informações de descrição*, com botões *Cancelar*, *Salvar e criar* e *Salvar*.
 - **Pacote de Viagem (`Pacote_de_Viagem__c`):** Abas *Relacionado* e *Detalhes*, seção *Informações* com dados técnicos à esquerda, `Imagem do Pacote` e campos de datas/capacidade (`Limite de Pessoas`, `Total de Pessoas Reservadas`, `Vagas Disponíveis`, `Preço Total`) à direita, e *Informações do sistema*.
 - **Reserva (`Reserva__c`):** Ações *Nova Reserva*, *Editar* e *Excluir*, seções *Informações* (com alertas de 15, 7 e 1 dia), *Informações da Reserva*, *Informações Financeiras* (com `Pagamento Concluído`), lista relacionada *Itens das Reservas* e *Informações do sistema*.
