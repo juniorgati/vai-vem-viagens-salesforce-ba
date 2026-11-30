@@ -5,6 +5,7 @@
 - **TC-02 (Reserva e atualização de vagas):** Criar reserva vinculada a cliente e pacote com vagas disponíveis e verificar atualização de `Total de Pessoas Reservadas` e `Vagas Disponíveis`.
 - **TC-03 (Bloqueio de overbooking):** Tentar salvar reserva com `Quantidade de pessoas` superior às vagas disponíveis e validar mensagem de bloqueio.
 - **TC-04 (Alertas agendados):** Simular execução nos marcos de **15, 7 e 1 dia** antes da viagem e validar marcação dos respectivos campos de alerta na reserva.
+- **TC-05 (Consolidação financeira e quitação):** Conferir o cálculo/consolidação de valores na reserva e validar que, ao atingir o valor da reserva com `Valor Pago`, o campo `Pagamento Concluído` seja marcado corretamente.
 
 ## Resumo de Execução de UAT
 - **Total de cenários:** 32 | **Aprovados:** 31 | **Reprovados:** 1 (ajuste visual não bloqueante) | **Aprovação:** 96,8%.
