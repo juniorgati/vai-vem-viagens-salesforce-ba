@@ -21,10 +21,10 @@
 
 | ID | Requisito | Origem | Caso de Teste | Status | CR |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **REQ-01** | Cálculo de vagas, prazos/vigência e bloqueio de *overbooking* (`US-01`) | Discovery / Diretor e Operação | `TC-02`, `TC-03` | Especificado | — |
-| **REQ-02** | Base única de clientes e prevenção de duplicidade (`US-02`) | Discovery / Atendentes | `TC-01` | Especificado | — |
-| **REQ-03** | Reserva com *Master-Detail*, consolidação financeira/quitação e campos operacionais (`US-03`) | Discovery / Operação | `TC-02`, `TC-05` | Especificado | — |
-| **REQ-04** | Fluxos agendados de 15, 7 e 1 dia (`US-04`) | Discovery / Relacionamento | `TC-04` | Especificado | — |
+| **REQ-01** | Cálculo de vagas, prazos/vigência e bloqueio de *overbooking* (`US-01`) | Discovery / Diretor e Operação | `TC-02`, `TC-03` | Homologado | — |
+| **REQ-02** | Base única de clientes e prevenção de duplicidade (`US-02`) | Discovery / Atendentes | `TC-01` | Homologado | — |
+| **REQ-03** | Reserva com *Master-Detail*, consolidação financeira/quitação e campos operacionais (`US-03`) | Discovery / Operação | `TC-02`, `TC-05` | Homologado | — |
+| **REQ-04** | Fluxos agendados de 15, 7 e 1 dia (`US-04`) | Discovery / Relacionamento | `TC-04` | Homologado | — |
 
 ## Dicionário de Dados (Conforme Schema da Org)
 
