@@ -1,6 +1,6 @@
 # ✈️ Case de Análise Funcional e Arquitetura Salesforce — Vai Vem Viagens
 
-Este repositório documenta o ciclo de vida completo de análise de negócios, modelagem de dados e implementação na plataforma Salesforce para a agência **Vai Vem Viagens** (projeto hipotético de implantação em 90 dias).
+Este repositório reúne a **implementação prática na Org** e a **documentação de Análise Funcional / Análise de Negócios** para a agência **Vai Vem Viagens**. A solução na plataforma foi construída como estudo prático, e a documentação de BA estrutura o ciclo completo (Discovery, Especificação, UAT/Backlog e Go-Live) em um cenário hipotético de implantação em **90 dias**.
 
 ---
 
@@ -15,17 +15,17 @@ Este repositório documenta o ciclo de vida completo de análise de negócios, m
 
 | Pilar de Negócio (Analista Funcional) | Solução Configurada na Org (Salesforce Admin) |
 | :--- | :--- |
-| **Mitigação de Overbooking:** Garantir limite de vagas e visibilidade em tempo real (`US-01`). | Mapeamento de `Pacote_de_Viagem__c` com *Roll-up Summary* consolidando `Reserva__c` e validação anti-overbooking. |
-| **Qualidade da Base de Clientes:** Prevenção de cadastros duplicados no atendimento (`US-02`). | Utilização do objeto `Account` com chave de busca única por CPF e regras de duplicidade. |
-| **Engajamento e Pós-Venda:** Alertas automáticos nos marcos de 15, 7 e 1 dia antes da viagem (`US-04`). | Automação inteligente via *Scheduled Flows* atualizando os marcadores de disparo na `Reserva__c`. |
-| **Gestão Financeira e Escopo:** Controle de quitação e condução de melhorias (`CR-001`). | Flag `Pagamento Concluído` nativa na reserva e gestão de backlog para automação de recibos em PDF. |
+| **Mitigação de Overbooking e Prazos:** Garantir limite de vagas, vigência e visibilidade em tempo real (`US-01`). | `Pacote_de_Viagem__c` (*Sazonal* e *Perene*) com *Roll-up Summary* consolidando `Reserva__c` e regras de validação para capacidade e prazos. |
+| **Qualidade da Base de Clientes:** Prevenção de cadastros duplicados no atendimento (`US-02`). | Base unificada em `Account` com chave por CPF e regras de duplicidade, integrada ao fluxo de atendimento. |
+| **Engajamento e Pós-Venda:** Alertas automáticos nos marcos de 15, 7 e 1 dia antes da viagem (`US-04`). | Automação via *Scheduled Flows* atualizando os marcadores de disparo na `Reserva__c` e tarefas de acompanhamento. |
+| **Precificação, Quitação e Escopo:** Consolidação de valores da reserva, quitação e condução de melhorias (`CR-001`). | Campos financeiros e de quitação (`Pagamento Concluído`) na reserva, mantendo o recibo automático em PDF registrado como `CR-001` no Backlog. |
 
 ---
 
 ## 📌 Contexto do Cenário (AS-IS → TO-BE)
 - **Aquisição e Comercial:** Captação por indicação ("boca a boca") e conteúdo orgânico no Instagram e Facebook, sem funil padrão *Lead → Contato → Oportunidade*. Cotações feitas no atendimento e fechamento direto via registro de reserva.
-- **Dores do Cenário Atual:** Controle de vagas em planilhas Excel com fórmulas manuais, contratos redigidos manualmente no Word, lembretes de viagem anotados na agenda para envio manual via WhatsApp, risco de *overbooking* por atraso na atualização de planilhas e buscas manuais para evitar duplicidade de clientes.
-- **Solução na Plataforma:** Modelagem baseada nos objetos reais da Org (**Clientes / `Account`**, **Destinos / `Destino__c`**, **Pacotes de Viagens / `Pacote_de_Viagem__c`**, **Reservas / `Reserva__c`** e **Atividades Turísticas / `Atividade_Turistica__c`**), com *Record Types* (*Pacote Sazonal* e *Pacote Perene*), *Roll-up Summary*, regras de validação anti-*overbooking* e alertas agendados (15, 7 e 1 dia antes do embarque).
+- **Dores do Cenário Atual:** Cadastro e controle de vagas em planilhas Excel manuais, contratos redigidos manualmente no Word, lembretes de viagem anotados na agenda para envio manual via WhatsApp, cálculos manuais de preços/descontos/acréscimos e risco de *overbooking* ou vendas fora do prazo.
+- **Solução na Plataforma:** Modelagem baseada nos objetos reais da Org (**Clientes / `Account`**, **Destinos / `Destino__c`**, **Pacotes de Viagens / `Pacote_de_Viagem__c`**, **Reservas / `Reserva__c`** e **Atividades Turísticas / `Atividade_Turistica__c`**), com *Record Types* (*Pacote Sazonal* e *Pacote Perene*), precificação por níveis de luxo (*Standard*, *Plus*, *Advanced*), *Roll-up Summary*, regras de validação e alertas agendados (15, 7 e 1 dia antes do embarque).
 
 ---
 
