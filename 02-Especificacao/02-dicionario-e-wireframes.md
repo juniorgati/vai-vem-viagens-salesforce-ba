@@ -2,27 +2,28 @@
 
 ## User Stories (Dado-Quando-Então)
 
-### US-01 — Controle de Capacidade e Anti-Overbooking em Pacotes de Viagens
+### US-01 — Controle de Capacidade, Vigência e Anti-Overbooking em Pacotes de Viagens
 - **Dado** que um `Pacote_de_Viagem__c` possui limite de pessoas definido e reservas vinculadas, **quando** uma reserva é criada ou alterada, **então** o sistema deve atualizar o total de pessoas reservadas e as vagas disponíveis.
-- **Dado** que o pacote não possui vagas disponíveis suficientes para a quantidade informada na reserva, **quando** o usuário tentar salvar, **então** o sistema deve bloquear o salvamento para evitar *overbooking*.
+- **Dado** que o pacote não possui vagas disponíveis suficientes para a quantidade informada na reserva ou está fora da vigência/prazo aplicável, **quando** o usuário tentar salvar, **então** o sistema deve bloquear o salvamento para evitar *overbooking* ou inconsistência de prazo.
 - **Dado** que o pacote possui *Record Type* (*Pacote Sazonal* ou *Pacote Perene*), **quando** o registro for visualizado, **então** as informações devem refletir o tipo de pacote correspondente.
 
 ### US-02 — Cadastro Único de Clientes sem Duplicidade
-- **Dado** que um cliente inicia atendimento, **quando** o atendente busca ou cadastra pelo CPF, **então** o sistema deve localizar o registro existente ou impedir cadastro duplicado com o mesmo CPF.
+- **Dado** que um cliente inicia atendimento (inclusive por jornada guiada de atendimento), **quando** o atendente busca ou cadastra pelo CPF, **então** o sistema deve localizar o registro existente ou impedir cadastro duplicado com o mesmo CPF.
 
-### US-03 — Registro Estruturado da Reserva
-- **Dado** que um cliente fecha um pacote, **quando** a `Reserva__c` for criada, **então** ela deve exigir os vínculos *Master-Detail* de `Cliente__c` (`Account`) e `Pacote_de_Viagem__c`, permitindo `Atividade_Turistica__c` (`Lookup`), quantidade de pessoas, status, forma de pagamento e serviços adicionais.
+### US-03 — Registro Estruturado da Reserva e Consolidação Financeira
+- **Dado** que um cliente fecha um pacote, **quando** a `Reserva__c` for criada, **então** ela deve exigir os vínculos *Master-Detail* de `Cliente__c` (`Account`) e `Pacote_de_Viagem__c`, permitindo `Atividade_Turistica__c` (`Lookup`), quantidade de pessoas, nível de luxo (*Standard*, *Plus*, *Advanced*), descontos, status, forma de pagamento e serviços adicionais.
+- **Dado** que os valores da reserva e pagamentos são informados, **quando** o registro for consolidado, **então** o sistema deve refletir os totais financeiros e atualizar `Pagamento Concluído` quando quitado (envio automático de recibo em PDF tratado como `CR-001` no Backlog).
 
 ### US-04 — Alertas Automatizados de Proximidade de Viagem
-- **Dado** que existe uma reserva vinculada a viagem com data próxima, **quando** o fluxo agendado rodar nos marcos de **15, 7 e 1 dia** antes da viagem, **então** o sistema deve atualizar o respectivo controle de alerta (`Alerta 15 dias enviado`, `Alerta 7 dias enviado`, `Alerta 1 dia enviado`).
+- **Dado** que existe uma reserva vinculada a viagem com data próxima, **quando** o fluxo agendado rodar nos marcos de **15, 7 e 1 dia** antes da viagem, **então** o sistema deve atualizar o respectivo controle de alerta (`Alerta 15 dias enviado`, `Alerta 7 dias enviado`, `Alerta 1 dia enviado`) e apoiar o acompanhamento operacional.
 
 ## Matriz de Rastreabilidade de Requisitos (RTT)
 
 | ID | Requisito | Origem | Caso de Teste | Status | CR |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **REQ-01** | Cálculo de vagas e bloqueio de *overbooking* (`US-01`) | Discovery / Diretor e Operação | `TC-02`, `TC-03` | Especificado | — |
+| **REQ-01** | Cálculo de vagas, prazos/vigência e bloqueio de *overbooking* (`US-01`) | Discovery / Diretor e Operação | `TC-02`, `TC-03` | Especificado | — |
 | **REQ-02** | Base única de clientes e prevenção de duplicidade (`US-02`) | Discovery / Atendentes | `TC-01` | Especificado | — |
-| **REQ-03** | Reserva com *Master-Detail* e campos operacionais/financeiros (`US-03`) | Discovery / Operação | `TC-02` | Especificado | — |
+| **REQ-03** | Reserva com *Master-Detail*, precificação/quitação e campos operacionais (`US-03`) | Discovery / Operação | `TC-02` | Especificado | — |
 | **REQ-04** | Fluxos agendados de 15, 7 e 1 dia (`US-04`) | Discovery / Relacionamento | `TC-04` | Especificado | — |
 
 ## Dicionário de Dados (Conforme Schema da Org)
@@ -37,7 +38,7 @@
 
 ### 3. Pacotes de Viagens (`Pacote_de_Viagem__c`)
 - **Record Types:** *Pacote Sazonal* e *Pacote Perene*.
-- **Campos principais:** `Nome de Pacote de Viagem`, `Preço Base`, `Nível de Luxo`, `Destino`, `País`, `Continente`, `Ativo`, `Necessário Passaporte`, `Imagem do Pacote`, `Proprietário`, `Data de Início`, `Data final`, `Duração`, `Limite de Pessoas`, `Total de Pessoas Reservadas` (*Roll-up Summary*), `Vagas Disponíveis` (*Fórmula*) e `Preço Total`.
+- **Campos principais:** `Nome de Pacote de Viagem`, `Preço Base`, `Nível de Luxo` (*Standard*, *Plus*, *Advanced*), `Destino`, `País`, `Continente`, `Ativo`, `Necessário Passaporte`, `Imagem do Pacote`, `Proprietário`, `Data de Início`, `Data final`, `Duração`, `Limite de Pessoas`, `Total de Pessoas Reservadas` (*Roll-up Summary*), `Vagas Disponíveis` (*Fórmula*) e `Preço Total`.
 - **Relacionamentos:** Pai (*Master*) em `Reserva__c` via `Pacote_de_Viagem__c` (*Master-Detail(Pacote de Viagem)*) e referenciado em `Atividade_Turistica__c` via `Pacote_de_Viagem__c` (*Lookup*).
 
 ### 4. Reservas (`Reserva__c`)
