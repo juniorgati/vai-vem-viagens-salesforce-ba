@@ -8,8 +8,8 @@
 - **TC-05 (Consolidação financeira e quitação):** Conferir o cálculo/consolidação de valores na reserva e validar que, ao atingir o valor da reserva com `Valor Pago`, o campo `Pagamento Concluído` seja marcado corretamente.
 
 ## Resumo de Execução de UAT
-- **Total de cenários executados:** 32 (com `TC-01` a `TC-05` representando os cenários-chave detalhados) | **Aprovados:** 31 | **Reprovados:** 1 (ajuste visual não bloqueante) | **Aprovação:** 96,8%.
-- **Critério de saída:** 100% dos testes críticos aprovados e nenhum defeito bloqueante aberto.
+- **Escopo validado na UAT:** Cenários-chave `TC-01` a `TC-05` mapeados a partir da Matriz de Rastreabilidade de Requisitos (`REQ-01` a `REQ-04`), cobrindo cadastro de clientes, capacidade/vigência de pacotes, reservas, alertas agendados e consolidação financeira/quitação.
+- **Critério de saída:** 100% dos cenários críticos validados sem defeito bloqueante aberto para avanço ao Go-Live; eventuais melhorias fora do escopo inicial registradas em Backlog (`CR-001`).
 
 ## Validação de Regra Existente e Registro de CR no Backlog (`CR-001`)
 - **Regra Validada (`Pagamento Concluído`):** Quando o `Valor Pago` atinge o valor da reserva contratada, a caixa `Pagamento Concluído` é marcada no registro da reserva, atendendo ao controle financeiro previsto para o escopo atual.
